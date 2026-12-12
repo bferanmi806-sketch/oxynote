@@ -448,6 +448,8 @@ describe("<VisualizationContainer>", { concurrent: false }, () => {
 		const wrapper = await mountContainer(config, {}, chartProbeStubs)
 		const axisState = () => wrapper.get('[data-test="axis-maximum"]').text()
 
+		// Pinia Colada renders the mocked response on its async observer.
+		// Wait for that update before switching to fake timers.
 		await vi.waitFor(() => {
 			expect(axisState()).toBe("81:100")
 		}, WAIT_FOR_OPTIONS)
